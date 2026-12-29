@@ -31,6 +31,7 @@ export const SlideButton = styled.button<{ $active: boolean }>`
   transition: background-color 300ms ease, color 300ms ease;
 
   &:focus-visible {
+    outline-color: ${({ $active }) => ($active ? colors.paper : colors.ink)};
     outline-offset: -5px;
   }
 `;

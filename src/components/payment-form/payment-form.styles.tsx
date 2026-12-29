@@ -26,7 +26,7 @@ export const CardField = styled.div`
 export const Status = styled.p<{ $isError: boolean }>`
   margin-top: 16px;
   font-weight: 600;
-  color: ${({ $isError }) => ($isError ? colors.error : colors.accent)};
+  color: ${({ $isError }) => ($isError ? colors.error : colors.success)};
 `;
 
 export const PaymentButton = styled(Button)`
