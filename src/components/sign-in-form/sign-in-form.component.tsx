@@ -2,7 +2,9 @@ import { useState, FormEvent, ChangeEvent } from 'react';
 import { useDispatch } from 'react-redux';
 
 import FormInput from '../form-input/form-input.component';
-import Button from '../button/button.component';
+import Button, {
+  BUTTON_TYPE_CLASSES,
+} from '../button/button.component';
 
 import {
   SignInContainer,
@@ -50,12 +52,13 @@ const SignInForm = () => {
 
   return (
     <SignInContainer>
-      <h2>Already have an account?</h2>
+      <h2>Welcome back</h2>
       <span>Sign in with your email and password</span>
       <form onSubmit={handleSubmit}>
         <FormInput
           label="Email"
           type="email"
+          autoComplete="email"
           required
           onChange={handleChange}
           name="email"
@@ -65,15 +68,20 @@ const SignInForm = () => {
         <FormInput
           label="Password"
           type="password"
+          autoComplete="current-password"
           required
           onChange={handleChange}
           name="password"
           value={password}
         />
         <ButtonsContainer>
-          <Button type="submit">Sign In</Button>
-          <Button type="button" onClick={signInWithGoogle}>
-            Sign In With Google
+          <Button type="submit">Sign in</Button>
+          <Button
+            type="button"
+            buttonType={BUTTON_TYPE_CLASSES.inverted}
+            onClick={signInWithGoogle}
+          >
+            Sign in with Google
           </Button>
         </ButtonsContainer>
       </form>

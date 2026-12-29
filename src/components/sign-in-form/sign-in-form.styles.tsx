@@ -1,17 +1,28 @@
 import styled from 'styled-components';
 
-export const SignInContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 380px;
+import { colors } from '../../theme';
 
+export const SignInContainer = styled.div`
   h2 {
-    margin: 10px 0;
+    font-size: 40px;
+    margin-bottom: 8px;
+  }
+
+  > span {
+    color: ${colors.muted};
+  }
+
+  form {
+    margin-top: 28px;
   }
 `;
 
 export const ButtonsContainer = styled.div`
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  button {
+    flex: 1 1 auto;
+  }
 `;

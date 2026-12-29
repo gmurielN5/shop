@@ -1,39 +1,69 @@
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { selectCartItems } from '../../store/cart/cart.selector';
 import { addItemToCart } from '../../store/cart/cart.action';
 import { CategoryItem } from '../../store/categories/category.types';
+import { formatPrice, optimizeImage } from '../../utils/format.utils';
+import { colors } from '../../theme';
 
 import Button, {
   BUTTON_TYPE_CLASSES,
 } from '../button/button.component';
 
-import { ProductCartContainer, Footer } from './product-card.styles';
+import {
+  ProductCartContainer,
+  ImageTile,
+  Footer,
+} from './product-card.styles';
 
 type ProductCardProps = {
   product: CategoryItem;
+  tint?: string;
 };
 
-const ProductCard = ({ product }: ProductCardProps) => {
+const ProductCard = ({
+  product,
+  tint = colors.neutral,
+}: ProductCardProps) => {
   const { name, price, imageUrl } = product;
   const dispatch = useDispatch();
   const cartItems = useSelector(selectCartItems);
+  const [addedCount, setAddedCount] = useState(0);
 
-  const addProductToCart = () =>
+  useEffect(() => {
+    if (!addedCount) return;
+    const timeout = setTimeout(() => setAddedCount(0), 1500);
+    return () => clearTimeout(timeout);
+  }, [addedCount]);
+
+  const addProductToCart = () => {
     dispatch(addItemToCart(cartItems, product));
+    setAddedCount((count) => count + 1);
+  };
 
   return (
     <ProductCartContainer>
-      <img src={imageUrl} alt={`${name}`} />
+      <ImageTile $tint={tint}>
+        {imageUrl && (
+          <img
+            src={optimizeImage(imageUrl, 800)}
+            alt={name}
+            loading="lazy"
+          />
+        )}
+      </ImageTile>
       <Footer>
-        <p>{name}</p>
-        <p>£ {price}</p>
+        <h3>{name}</h3>
+        <p>{formatPrice(price)}</p>
       </Footer>
       <Button
         buttonType={BUTTON_TYPE_CLASSES.inverted}
         onClick={addProductToCart}
       >
-        Add to card
+        <span aria-live="polite">
+          {addedCount ? 'Added' : 'Add to cart'}
+        </span>
       </Button>
     </ProductCartContainer>
   );

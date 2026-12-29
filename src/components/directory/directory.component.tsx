@@ -1,89 +1,66 @@
-import { Key, useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import DirectoryItem from '../directory-item/directory-item.component';
+
+import { collections } from '../../data/collections';
 
 import {
   DirectoryContainer,
   DirectoryWrapper,
-  SlideDots,
-  SlideDot,
+  SlideNav,
+  SlideButton,
 } from './directory.styles';
 
-export type DirectoryCategory = {
-  id: Key;
-  title: string;
-  imageUrl: string;
-  route: string;
-};
+const SLIDE_DURATION = 5000;
 
-const categories = [
-  {
-    id: 1,
-    title: 'crusade',
-    imageUrl:
-      'https://res.cloudinary.com/dqkli4cq0/image/upload/v1714163315/star-purple_ds4wta.jpg',
-    route: 'shop/crusade',
-  },
-  {
-    id: 2,
-    title: 'hunting',
-    imageUrl:
-      'https://res.cloudinary.com/dqkli4cq0/image/upload/v1714163315/wise-skull-pink_egwtte.jpg',
-    route: 'shop/hunting',
-  },
-  {
-    id: 3,
-    title: 'witching',
-    imageUrl:
-      'https://res.cloudinary.com/dqkli4cq0/image/upload/v1714163314/witching-hour-purple_velrj9.jpg',
-    route: 'shop/witching',
-  },
-];
+const prefersReducedMotion = () =>
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const Directory = () => {
   const [index, setIndex] = useState(0);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
-    null
-  );
-
-  function resetTimeout() {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
-  }
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    resetTimeout();
-    timeoutRef.current = setTimeout(
-      () =>
-        setIndex((prevIndex) =>
-          prevIndex === categories.length - 1 ? 0 : prevIndex + 1
-        ),
-      5000
+    if (isPaused || prefersReducedMotion()) return;
+
+    const timeout = setTimeout(
+      () => setIndex((index + 1) % collections.length),
+      SLIDE_DURATION
     );
 
-    return () => {
-      resetTimeout();
-    };
-  }, [index]);
+    return () => clearTimeout(timeout);
+  }, [index, isPaused]);
 
   return (
-    <DirectoryContainer>
+    <DirectoryContainer
+      aria-label="Collections"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
       <DirectoryWrapper $index={index}>
-        {categories.map((category, index) => (
-          <DirectoryItem key={index} category={category} />
+        {collections.map((collection, idx) => (
+          <DirectoryItem
+            key={collection.title}
+            collection={collection}
+            isActive={index === idx}
+          />
         ))}
       </DirectoryWrapper>
-      <SlideDots>
-        {categories.map((_, idx) => (
-          <SlideDot
-            key={idx}
-            $active={index === idx ? true : false}
-            onClick={() => {
-              setIndex(idx);
-            }}
-          ></SlideDot>
+      <SlideNav>
+        {collections.map(({ title }, idx) => (
+          <SlideButton
+            key={title}
+            type="button"
+            $active={index === idx}
+            aria-label={`Show ${title}`}
+            aria-current={index === idx}
+            onClick={() => setIndex(idx)}
+          >
+            {title}
+          </SlideButton>
         ))}
-      </SlideDots>
+      </SlideNav>
     </DirectoryContainer>
   );
 };

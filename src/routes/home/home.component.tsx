@@ -1,11 +1,11 @@
-import { Outlet } from 'react-router-dom';
 import Directory from '../../components/directory/directory.component';
+import FeaturedProducts from '../../components/featured-products/featured-products.component';
 
 const Home = () => {
   return (
     <>
       <Directory />
-      <Outlet />
+      <FeaturedProducts />
     </>
   );
 };

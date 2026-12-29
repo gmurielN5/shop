@@ -1,4 +1,4 @@
-import { InputHTMLAttributes, FC } from 'react';
+import { InputHTMLAttributes, FC, useId } from 'react';
 import { FormInputLabel, Input, Group } from './form-input.styles';
 
 type FormInputProps = {
@@ -6,20 +6,13 @@ type FormInputProps = {
 } & InputHTMLAttributes<HTMLInputElement>;
 
 const FormInput: FC<FormInputProps> = ({ label, ...otherProps }) => {
+  const generatedId = useId();
+  const id = otherProps.id ?? generatedId;
+
   return (
     <Group>
-      <Input {...otherProps} />
-      {label && (
-        <FormInputLabel
-          shrink={Boolean(
-            otherProps.value &&
-              typeof otherProps.value === 'string' &&
-              otherProps.value.length
-          )}
-        >
-          {label}
-        </FormInputLabel>
-      )}
+      {label && <FormInputLabel htmlFor={id}>{label}</FormInputLabel>}
+      <Input {...otherProps} id={id} />
     </Group>
   );
 };

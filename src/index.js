@@ -5,6 +5,9 @@ import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { Elements } from '@stripe/react-stripe-js';
 
+import '@fontsource/marcellus';
+import '@fontsource-variable/hanken-grotesk';
+
 import App from './App';
 
 import { store, persistor } from './store/store';

@@ -18,7 +18,14 @@ const CartIcon = () => {
 
   const toggleIsCartOpen = () => dispatch(setIsCartOpen(!isCartOpen));
   return (
-    <CartIconContainer onClick={toggleIsCartOpen}>
+    <CartIconContainer
+      type="button"
+      onClick={toggleIsCartOpen}
+      aria-expanded={Boolean(isCartOpen)}
+      aria-label={`Cart, ${cartCount} ${
+        cartCount === 1 ? 'item' : 'items'
+      }`}
+    >
       <ShoppingIcon className="shopping-icon" />
       <ItemCount>{cartCount}</ItemCount>
     </CartIconContainer>

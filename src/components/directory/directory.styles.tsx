@@ -1,27 +1,36 @@
 import styled from 'styled-components';
 
-export const DirectoryContainer = styled.div`
-  margin: 0 auto;
+import { colors } from '../../theme';
+
+export const DirectoryContainer = styled.section`
   overflow: hidden;
-  max-width: 1200px;
-  height: 100%;
 `;
 
 export const DirectoryWrapper = styled.div<{ $index: number }>`
-  white-space: nowrap;
-  transform: ${(props) => `translate3d(${-props.$index * 100}%,0,0)`};
-  transition: ease 1000ms;
+  display: flex;
+  transform: ${({ $index }) => `translate3d(${-$index * 100}%, 0, 0)`};
+  transition: transform 900ms cubic-bezier(0.65, 0, 0.2, 1);
 `;
 
-export const SlideDots = styled.div`
-  text-align: center;
+export const SlideNav = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
 `;
 
-export const SlideDot = styled.div<{ $active?: boolean }>`
-  display: inline-block;
-  height: 4px;
-  width: 24px;
+export const SlideButton = styled.button<{ $active: boolean }>`
+  min-height: 56px;
+  padding: 0 8px;
+  border: none;
+  border-bottom: 1px solid ${colors.ink};
+  background-color: ${({ $active }) =>
+    $active ? colors.ink : colors.paper};
+  color: ${({ $active }) => ($active ? colors.paper : colors.ink)};
+  font-weight: 600;
+  text-transform: capitalize;
   cursor: pointer;
-  margin: 5px;
-  background-color: ${(props) => (props.$active ? '#333' : '#ccc')};
+  transition: background-color 300ms ease, color 300ms ease;
+
+  &:focus-visible {
+    outline-offset: -5px;
+  }
 `;

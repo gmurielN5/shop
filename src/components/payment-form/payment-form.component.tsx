@@ -10,13 +10,24 @@ import { useSelector } from 'react-redux';
 import { selectCartTotal } from '../../store/cart/cart.selector';
 import { selectCurrentUser } from '../../store/user/user.selector';
 
-import { FormContainer } from './payment-form.styles';
-import { BUTTON_TYPE_CLASSES } from '../button/button.component';
+import { formatPrice } from '../../utils/format.utils';
+import {
+  isStripeConfigured,
+  isStripeTestMode,
+} from '../../utils/stripe/stripe.utils';
 
 import {
+  CardField,
+  FormContainer,
+  Hint,
   PaymentButton,
-  PaymentFormContainer,
+  Status,
 } from './payment-form.styles';
+
+type PaymentStatus = {
+  isError: boolean;
+  message: string;
+};
 
 const ifValidCardElement = (
   card: StripeCardElement | null
@@ -29,6 +40,7 @@ const PaymentForm = () => {
   const currentUser = useSelector(selectCurrentUser);
   const [isProcessingPayment, setIsProcessingPayment] =
     useState(false);
+  const [status, setStatus] = useState<PaymentStatus | null>(null);
 
   const paymentHandler = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -37,63 +49,89 @@ const PaymentForm = () => {
       return;
     }
 
-    setIsProcessingPayment(true);
-
-    const response = await fetch(
-      '/.netlify/functions/create-payment-intent',
-      {
-        method: 'post',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ amount: amount * 100 }),
-      }
-    ).then((res) => res.json());
-
-    const {
-      paymentIntent: { client_secret },
-    } = response;
-
     const cardDetails = elements.getElement(CardElement);
 
     if (!ifValidCardElement(cardDetails)) return;
 
-    const paymentResult = await stripe.confirmCardPayment(
-      client_secret,
-      {
-        payment_method: {
-          card: cardDetails,
-          billing_details: {
-            name: currentUser ? currentUser.displayName : 'Guest',
+    setIsProcessingPayment(true);
+    setStatus(null);
+
+    try {
+      const response = await fetch(
+        '/.netlify/functions/create-payment-intent',
+        {
+          method: 'post',
+          headers: {
+            'Content-Type': 'application/json',
           },
-        },
-      }
-    );
+          body: JSON.stringify({ amount: Math.round(amount * 100) }),
+        }
+      );
 
-    setIsProcessingPayment(false);
+      if (!response.ok) throw new Error('Payment intent failed');
 
-    if (paymentResult.error) {
-      alert(paymentResult.error);
-    } else {
-      if (paymentResult.paymentIntent.status === 'succeeded') {
-        alert('Payment Successful');
+      const {
+        paymentIntent: { client_secret },
+      } = await response.json();
+
+      const { error, paymentIntent } =
+        await stripe.confirmCardPayment(client_secret, {
+          payment_method: {
+            card: cardDetails,
+            billing_details: {
+              name: currentUser ? currentUser.displayName : 'Guest',
+            },
+          },
+        });
+
+      if (error) {
+        setStatus({
+          isError: true,
+          message: error.message ?? 'Your card was not accepted.',
+        });
+      } else if (paymentIntent.status === 'succeeded') {
+        setStatus({ isError: false, message: 'Payment successful.' });
       }
+    } catch (error) {
+      setStatus({
+        isError: true,
+        message: 'The payment could not be completed. Try again.',
+      });
+    } finally {
+      setIsProcessingPayment(false);
     }
   };
 
+  if (!isStripeConfigured) {
+    return (
+      <Hint>Card payments are switched off in this environment.</Hint>
+    );
+  }
+
   return (
-    <PaymentFormContainer>
-      <FormContainer onSubmit={paymentHandler}>
-        <h2>Credit Card Payment: </h2>
-        <CardElement />
-        <PaymentButton
-          isLoading={isProcessingPayment}
-          buttonType={BUTTON_TYPE_CLASSES.inverted}
+    <FormContainer onSubmit={paymentHandler}>
+      <h2>Pay by card</h2>
+      {isStripeTestMode && (
+        <Hint>
+          This is a demo, so no money is taken. Use card 4242 4242 4242
+          4242 with any future date and any CVC.
+        </Hint>
+      )}
+      <CardField>
+        <CardElement options={{ style: { base: { fontSize: '16px' } } }} />
+      </CardField>
+      {status && (
+        <Status
+          role={status.isError ? 'alert' : 'status'}
+          $isError={status.isError}
         >
-          Pay now
-        </PaymentButton>
-      </FormContainer>
-    </PaymentFormContainer>
+          {status.message}
+        </Status>
+      )}
+      <PaymentButton isLoading={isProcessingPayment}>
+        Pay {formatPrice(amount)}
+      </PaymentButton>
+    </FormContainer>
   );
 };
 

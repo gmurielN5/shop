@@ -5,7 +5,7 @@ import { useDispatch } from 'react-redux';
 import FormInput from '../form-input/form-input.component';
 import Button from '../button/button.component';
 
-import { SignUpContainer } from './sign-up-form.styles';
+import { SignUpContainer, ErrorMessage } from './sign-up-form.styles';
 import { signUpStart } from '../../store/user/user.action';
 
 const defaultFormFields = {
@@ -19,6 +19,7 @@ const SignUpForm = () => {
   const [formFields, setFormFields] = useState(defaultFormFields);
   const { displayName, email, password, confirmPassword } =
     formFields;
+  const [errorMessage, setErrorMessage] = useState('');
   const dispatch = useDispatch();
 
   const resetFormFields = () => {
@@ -27,9 +28,10 @@ const SignUpForm = () => {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setErrorMessage('');
 
     if (password !== confirmPassword) {
-      alert('passwords do not match');
+      setErrorMessage('The passwords don’t match.');
       return;
     }
 
@@ -38,7 +40,7 @@ const SignUpForm = () => {
       resetFormFields();
     } catch (error) {
       if ((error as AuthError).code === AuthErrorCodes.EMAIL_EXISTS) {
-        alert('Cannot create user, email already in use');
+        setErrorMessage('An account already uses this email.');
       } else {
         console.log('user creation encountered an error', error);
       }
@@ -53,12 +55,13 @@ const SignUpForm = () => {
 
   return (
     <SignUpContainer>
-      <h2>Don't have an account?</h2>
-      <span>Sign up with your email and password</span>
+      <h2>New here?</h2>
+      <span>Create an account with your email</span>
       <form onSubmit={handleSubmit}>
         <FormInput
           label="Display Name"
           type="text"
+          autoComplete="name"
           required
           onChange={handleChange}
           name="displayName"
@@ -68,6 +71,7 @@ const SignUpForm = () => {
         <FormInput
           label="Email"
           type="email"
+          autoComplete="email"
           required
           onChange={handleChange}
           name="email"
@@ -77,6 +81,7 @@ const SignUpForm = () => {
         <FormInput
           label="Password"
           type="password"
+          autoComplete="new-password"
           required
           onChange={handleChange}
           name="password"
@@ -86,12 +91,16 @@ const SignUpForm = () => {
         <FormInput
           label="Confirm Password"
           type="password"
+          autoComplete="new-password"
           required
           onChange={handleChange}
           name="confirmPassword"
           value={confirmPassword}
         />
-        <Button type="submit">Sign Up</Button>
+        {errorMessage && (
+          <ErrorMessage role="alert">{errorMessage}</ErrorMessage>
+        )}
+        <Button type="submit">Create account</Button>
       </form>
     </SignUpContainer>
   );

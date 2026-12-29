@@ -9,10 +9,13 @@ import {
 
 import { selectCartItems } from '../../store/cart/cart.selector';
 
+import { formatPrice, optimizeImage } from '../../utils/format.utils';
+
 import {
   CheckoutItemContainer,
   ImageContainer,
-  BaseSpan,
+  Details,
+  Name,
   Quantity,
   Arrow,
   Value,
@@ -40,16 +43,32 @@ const CheckoutItem = memo(({ cartItem }: CheckoutItemProps) => {
   return (
     <CheckoutItemContainer>
       <ImageContainer>
-        <img src={imageUrl} alt={`${name}`} />
+        <img src={optimizeImage(imageUrl, 300)} alt={name} />
       </ImageContainer>
-      <BaseSpan> {name} </BaseSpan>
+      <Details>
+        <Name>{name}</Name>
+        <span>{formatPrice(price)}</span>
+        <RemoveButton type="button" onClick={clearItemHandler}>
+          Remove
+        </RemoveButton>
+      </Details>
       <Quantity>
-        <Arrow onClick={removeItemHandler}>&#10094;</Arrow>
+        <Arrow
+          type="button"
+          onClick={removeItemHandler}
+          aria-label={`Decrease quantity of ${name}`}
+        >
+          &minus;
+        </Arrow>
         <Value>{quantity}</Value>
-        <Arrow onClick={addItemHandler}>&#10095;</Arrow>
+        <Arrow
+          type="button"
+          onClick={addItemHandler}
+          aria-label={`Increase quantity of ${name}`}
+        >
+          +
+        </Arrow>
       </Quantity>
-      <BaseSpan> {price}</BaseSpan>
-      <RemoveButton onClick={clearItemHandler}>&#10005;</RemoveButton>
     </CheckoutItemContainer>
   );
 });

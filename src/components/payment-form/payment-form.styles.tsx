@@ -1,23 +1,35 @@
 import styled from 'styled-components';
 
 import Button from '../button/button.component';
-
-export const PaymentFormContainer = styled.div`
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  margin: 20px auto;
-`;
+import { colors } from '../../theme';
 
 export const FormContainer = styled.form`
-  width: 100%;
-  max-width: 450px;
+  margin-top: 28px;
+
+  h2 {
+    font-size: 32px;
+  }
+`;
+
+export const Hint = styled.p`
+  margin-top: 12px;
+  color: ${colors.muted};
+`;
+
+export const CardField = styled.div`
+  margin-top: 20px;
+  padding: 14px;
+  background-color: ${colors.paper};
+  border: 1px solid ${colors.inputBorder};
+`;
+
+export const Status = styled.p<{ $isError: boolean }>`
+  margin-top: 16px;
+  font-weight: 600;
+  color: ${({ $isError }) => ($isError ? colors.error : colors.accent)};
 `;
 
 export const PaymentButton = styled(Button)`
-  margin-left: auto;
-  margin-top: 30px;
+  width: 100%;
+  margin-top: 20px;
 `;

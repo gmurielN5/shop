@@ -4,15 +4,17 @@ import {
   selectCartItems,
   selectCartTotal,
 } from '../../store/cart/cart.selector';
+import { formatPrice } from '../../utils/format.utils';
 
 import CheckoutItem from '../../components/checkout-item/checkout-item.component';
 import PaymentForm from '../../components/payment-form/payment-form.component';
 
 import {
   CheckoutContainer,
-  CheckoutHeader,
-  HeaderBlock,
-  SmallBlock,
+  CheckoutLayout,
+  EmptyCart,
+  ShopLink,
+  Summary,
   Total,
 } from './checkout.styles';
 
@@ -22,25 +24,28 @@ const Checkout = () => {
 
   return (
     <CheckoutContainer>
-      <CheckoutHeader>
-        <SmallBlock>
-          <span>Product</span>
-        </SmallBlock>
-        <HeaderBlock>
-          <span>Description</span>
-        </HeaderBlock>
-        <SmallBlock>
-          <span>Quantity</span>
-        </SmallBlock>
-        <HeaderBlock>
-          <span>Price</span>
-        </HeaderBlock>
-      </CheckoutHeader>
-      {cartItems.map((cartItem) => (
-        <CheckoutItem key={cartItem.id} cartItem={cartItem} />
-      ))}
-      <Total>Total: ${cartTotal}</Total>
-      <PaymentForm />
+      <h1>Checkout</h1>
+      {cartItems.length ? (
+        <CheckoutLayout>
+          <div>
+            {cartItems.map((cartItem) => (
+              <CheckoutItem key={cartItem.id} cartItem={cartItem} />
+            ))}
+          </div>
+          <Summary>
+            <Total>
+              <span>Total</span>
+              <span>{formatPrice(cartTotal)}</span>
+            </Total>
+            <PaymentForm />
+          </Summary>
+        </CheckoutLayout>
+      ) : (
+        <EmptyCart>
+          <p>Your cart is empty.</p>
+          <ShopLink to="/shop">Shop all jewellery</ShopLink>
+        </EmptyCart>
+      )}
     </CheckoutContainer>
   );
 };

@@ -1,35 +1,38 @@
 import styled from 'styled-components';
-
 import { Link } from 'react-router-dom';
 
-export const CategoryPreviewContainer = styled.div`
+import { colors, gutter } from '../../theme';
+
+export const CategoryPreviewContainer = styled.section`
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 64px) ${gutter};
+`;
+
+export const Heading = styled.div`
   display: flex;
-  flex-direction: column;
-  margin: 30px auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 24px;
 `;
 
 export const Title = styled(Link)`
-  font-size: 28px;
-  margin-bottom: 25px;
-  cursor: pointer;
+  font-size: clamp(38px, 4.6vw, 60px);
+  &::first-letter {
+    text-transform: uppercase;
+  }
+  display: inline-block;
 `;
 
-export const Preview = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-row-gap: 15px;
-  max-width: 1400px;
-  margin: 0 auto;
+export const ViewAll = styled(Link)`
+  padding: 8px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 
-  @media screen and (min-width: 576px) {
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 10px;
-  }
-  @media screen and (min-width: 992px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  @media screen and (min-width: 1200px) {
-    grid-template-columns: repeat(4, 1fr);
+  &:hover {
+    color: ${colors.accent};
   }
 `;
