@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { createStore } from 'redux';
 import { rootReducer } from '../store/root-reducer';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router';
 
 export function renderWithProviders(
   ui,
@@ -17,9 +17,7 @@ export function renderWithProviders(
   function Wrapper({ children }) {
     return (
       <Provider store={store}>
-        <BrowserRouter
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-      >{children}</BrowserRouter>
+        <BrowserRouter>{children}</BrowserRouter>
       </Provider>
     );
   }
