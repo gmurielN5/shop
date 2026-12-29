@@ -6,7 +6,7 @@ export const FooterContainer = styled.footer`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: end;
+  justify-content: space-between;
   gap: 16px 48px;
   margin-top: auto;
   padding: 40px ${gutter};

@@ -12,14 +12,16 @@ import App from './App';
 
 import { store, persistor } from './store/store';
 import { stripePromise } from './utils/stripe/stripe.utils';
-import * as serviceWorkerRegistration from './serviceWorkerRegistration';
+import { registerSW } from 'virtual:pwa-register';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <BrowserRouter>
+        <BrowserRouter
+          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+        >
           <Elements stripe={stripePromise}>
             <App />
           </Elements>
@@ -29,4 +31,4 @@ root.render(
   </React.StrictMode>
 );
 
-serviceWorkerRegistration.register();
+registerSW();

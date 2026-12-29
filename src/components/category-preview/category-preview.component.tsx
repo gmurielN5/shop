@@ -24,9 +24,9 @@ const CategoryPreview = ({
     <CategoryPreviewContainer>
       <Heading>
         <h2>
-          <Title to={title}>{title}</Title>
+          <Title to={`/shop/${title}`}>{title}</Title>
         </h2>
-        <ViewAll to={title}>View the collection</ViewAll>
+        <ViewAll to={`/shop/${title}`}>View the collection</ViewAll>
       </Heading>
       <ProductGrid>
         {products.slice(0, 4).map((product) => (

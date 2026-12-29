@@ -7,9 +7,8 @@ import { CategoryItem } from '../../store/categories/category.types';
 import { formatPrice, optimizeImage } from '../../utils/format.utils';
 import { colors } from '../../theme';
 
-import Button, {
-  BUTTON_TYPE_CLASSES,
-} from '../button/button.component';
+import Button from '../button/button.component';
+import { BUTTON_TYPE_CLASSES } from '../button/button.types';
 
 import {
   ProductCartContainer,

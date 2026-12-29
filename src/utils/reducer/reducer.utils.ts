@@ -10,10 +10,12 @@ export function withMatcher<
 >(actionCreator: AC): Matchable<AC>;
 
 export function withMatcher<
-  AC extends (...args: any[]) => Action & { type: string }
+  AC extends (...args: never[]) => Action & { type: string }
 >(actionCreator: AC): Matchable<AC>;
 
-export function withMatcher(actionCreator: Function) {
+export function withMatcher(
+  actionCreator: (...args: never[]) => Action & { type: string }
+) {
   const type = actionCreator().type;
   return Object.assign(actionCreator, {
     type,

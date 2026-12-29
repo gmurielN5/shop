@@ -1,4 +1,4 @@
-import styled, { keyframes } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 import { colors } from '../../theme';
 
@@ -8,7 +8,7 @@ const spin = keyframes`
   }
 `;
 
-export const BaseButton = styled.button`
+const buttonStyles = css`
   min-height: 48px;
   padding: 10px 24px;
   font-size: 16px;
@@ -36,7 +36,12 @@ export const BaseButton = styled.button`
   }
 `;
 
-export const InvertedButton = styled(BaseButton)`
+export const BaseButton = styled.button`
+  ${buttonStyles}
+`;
+
+export const InvertedButton = styled.button`
+  ${buttonStyles}
   background-color: transparent;
   color: ${colors.ink};
 `;

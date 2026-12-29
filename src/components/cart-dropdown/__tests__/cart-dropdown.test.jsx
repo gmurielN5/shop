@@ -3,10 +3,10 @@ import { screen, fireEvent } from '@testing-library/react';
 import CartDropdown from '../cart-dropdown.component';
 import { renderWithProviders } from '../../../utils/test-utils';
 
-const mockNavigate = jest.fn();
+const mockNavigate = vi.fn();
 
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
+vi.mock('react-router-dom', async () => ({
+  ...(await vi.importActual('react-router-dom')),
   useNavigate: () => mockNavigate,
 }));
 

@@ -1,4 +1,4 @@
-import { screen, fireEvent } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import Navigation from '../navigation.component';
 import { renderWithProviders } from '../../../utils/test-utils';
 

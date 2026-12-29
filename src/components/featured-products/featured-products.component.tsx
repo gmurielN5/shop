@@ -10,7 +10,6 @@ import { ProductGrid } from '../product-card/product-card.styles';
 import {
   CategoryPreviewContainer,
   Heading,
-  Title,
   ViewAll,
 } from '../category-preview/category-preview.styles';
 
@@ -33,9 +32,6 @@ const FeaturedProducts = () => {
   return (
     <CategoryPreviewContainer>
       <Heading>
-        <h2>
-          <Title to="/shop">One from each</Title>
-        </h2>
         <ViewAll to="/shop">Shop all jewellery</ViewAll>
       </Heading>
       <ProductGrid>

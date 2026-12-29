@@ -92,7 +92,7 @@ const PaymentForm = () => {
       } else if (paymentIntent.status === 'succeeded') {
         setStatus({ isError: false, message: 'Payment successful.' });
       }
-    } catch (error) {
+    } catch {
       setStatus({
         isError: true,
         message: 'The payment could not be completed. Try again.',
