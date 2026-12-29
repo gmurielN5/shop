@@ -9,7 +9,6 @@ import {
 } from './category-preview.styles';
 
 import { CategoryItem } from '../../store/categories/category.types';
-import { getTint } from '../../data/collections';
 
 type CategoryPreviewProps = {
   title: string;
@@ -33,7 +32,7 @@ const CategoryPreview = ({
           <ProductCard
             key={product.id}
             product={product}
-            tint={getTint(title)}
+            category={title}
           />
         ))}
       </ProductGrid>

@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { fetchCategoriesStart } from '../../store/categories/category.action';
 import { selectCategoriesMap } from '../../store/categories/category.selector';
-import { getTint } from '../../data/collections';
 
 import ProductCard from '../product-card/product-card.component';
 import { ProductGrid } from '../product-card/product-card.styles';
@@ -39,7 +38,7 @@ const FeaturedProducts = () => {
           <ProductCard
             key={product.id}
             product={product}
-            tint={getTint(title)}
+            category={title}
           />
         ))}
       </ProductGrid>

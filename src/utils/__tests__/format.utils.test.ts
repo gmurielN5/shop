@@ -1,4 +1,4 @@
-import { formatPrice, optimizeImage } from '../format.utils';
+import { capitalize, formatPrice, optimizeImage } from '../format.utils';
 
 describe('format utils', () => {
   test('formatPrice should format prices in pounds', () => {
@@ -20,5 +20,11 @@ describe('format utils', () => {
     expect(optimizeImage('https://example.com/ring.jpg', 700)).toBe(
       'https://example.com/ring.jpg'
     );
+  });
+});
+
+describe('capitalize', () => {
+  test('should uppercase only the first letter', () => {
+    expect(capitalize('crusade necklace')).toBe('Crusade necklace');
   });
 });

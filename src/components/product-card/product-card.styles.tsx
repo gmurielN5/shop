@@ -1,6 +1,7 @@
 import styled from 'styled-components';
+import { Link } from 'react-router';
 
-import { media } from '../../theme';
+import { colors, media } from '../../theme';
 
 export const ProductGrid = styled.div`
   display: grid;
@@ -13,9 +14,16 @@ export const ProductGrid = styled.div`
 `;
 
 export const ProductCartContainer = styled.article`
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
+
+  /* Keep the Add to cart button above the card's link */
+  > button {
+    position: relative;
+    z-index: 1;
+  }
 `;
 
 export const ImageTile = styled.div<{ $tint: string }>`
@@ -51,5 +59,28 @@ export const Footer = styled.div`
     &::first-letter {
       text-transform: uppercase;
     }
+  }
+`;
+
+/* Covers the whole card so the image and name open the product page */
+export const ProductLink = styled(Link)`
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid ${colors.ink};
+    outline-offset: 4px;
+  }
+
+  ${ProductCartContainer}:hover & {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 `;

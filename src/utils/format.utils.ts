@@ -14,3 +14,7 @@ export const optimizeImage = (url: string, width: number) =>
     /(res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/,
     `$1f_auto,q_auto,w_${width}/`
   );
+
+// Product and collection names are stored in lowercase in Firestore
+export const capitalize = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1);

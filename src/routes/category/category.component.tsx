@@ -8,7 +8,6 @@ import {
 import {
   collections,
   findCollection,
-  getTint,
 } from '../../data/collections';
 import { optimizeImage } from '../../utils/format.utils';
 import { colors } from '../../theme';
@@ -63,7 +62,7 @@ const Category = () => {
                 <ProductCard
                   key={product.id}
                   product={product}
-                  tint={getTint(category)}
+                  category={category}
                 />
               ))}
             </ProductGrid>
