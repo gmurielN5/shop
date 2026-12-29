@@ -1,13 +1,16 @@
 export const colors = {
-  ink: '#141716',
-  muted: '#59605d',
-  line: '#d5dad8',
+  ink: '#18151d',
+  muted: '#5d5867',
+  line: '#dcd9e2',
   paper: '#ffffff',
-  accent: '#0b5f4a',
-  neutral: '#eaedec',
+  // Berry from the nail polish in the collection photos
+  accent: '#9c1454',
+  neutral: '#eceaf1',
   error: '#b3103c',
-  inputBorder: '#7d8582',
-  footer: '#0c2f26',
+  success: '#1c6b3f',
+  inputBorder: '#827c8c',
+  // Plum from the shadows in the lilac paper
+  footer: '#2b1d3a',
 };
 
 export const fonts = {

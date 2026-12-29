@@ -37,7 +37,7 @@ export const GlobalStyle = createGlobalStyle`
 		max-width: 100%;
 	}
 	:focus-visible {
-		outline: 2px solid ${colors.accent};
+		outline: 2px solid ${colors.ink};
 		outline-offset: 3px;
 	}
 	@media (prefers-reduced-motion: reduce) {
