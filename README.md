@@ -1,5 +1,3 @@
-# Gisele Ganne shop
-
 An e-commerce shop for a jewellery brand, built as a portfolio project.
 
 Visitors can browse three collections, add pieces to a cart that persists between visits, create an account or sign in with Google, and pay by card.
