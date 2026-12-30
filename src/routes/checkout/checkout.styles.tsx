@@ -9,7 +9,6 @@ export const CheckoutContainer = styled.div`
   padding: clamp(32px, 5vw, 64px) ${gutter};
 
   h1 {
-    font-size: clamp(40px, 4.6vw, 60px);
     margin-bottom: 24px;
   }
 `;

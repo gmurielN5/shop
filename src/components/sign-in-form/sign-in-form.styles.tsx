@@ -4,7 +4,6 @@ import { colors } from '../../theme';
 
 export const SignInContainer = styled.div`
   h2 {
-    font-size: 40px;
     margin-bottom: 8px;
   }
 

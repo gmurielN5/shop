@@ -84,10 +84,6 @@ export const Details = styled.div`
     }
   }
 
-  h1 {
-    font-size: clamp(44px, 5vw, 72px);
-  }
-
   button {
     width: 100%;
     max-width: 420px;
@@ -123,7 +119,6 @@ export const MoreFrom = styled.section`
 
   h2 {
     margin-bottom: 24px;
-    font-size: clamp(28px, 2.6vw, 36px);
   }
 `;
 
@@ -131,7 +126,6 @@ export const Missing = styled.div`
   padding: 48px 0;
 
   h1 {
-    font-size: clamp(44px, 5vw, 72px);
     margin-bottom: 12px;
   }
 

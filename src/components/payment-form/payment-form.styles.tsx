@@ -5,10 +5,6 @@ import { colors } from '../../theme';
 
 export const FormContainer = styled.form`
   margin-top: 28px;
-
-  h2 {
-    font-size: 32px;
-  }
 `;
 
 export const Hint = styled.p`

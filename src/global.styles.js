@@ -24,6 +24,19 @@ export const GlobalStyle = createGlobalStyle`
 		line-height: 1;
 		text-wrap: balance;
 	}
+	/* Page titles */
+	h1 {
+		font-size: clamp(44px, 5vw, 72px);
+	}
+	/* Section headings */
+	h2 {
+		font-size: clamp(28px, 2.6vw, 36px);
+	}
+	/* Item names, in the body font */
+	h3 {
+		font-size: 17px;
+		font-weight: 600;
+	}
 	a {
 		text-decoration: none;
 		color: inherit;

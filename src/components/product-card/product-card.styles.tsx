@@ -53,9 +53,6 @@ export const Footer = styled.div`
   padding: 14px 0;
 
   h3 {
-    font-size: 17px;
-    font-weight: 600;
-
     &::first-letter {
       text-transform: uppercase;
     }
