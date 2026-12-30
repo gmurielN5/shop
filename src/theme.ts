@@ -9,8 +9,6 @@ export const colors = {
   error: '#b3103c',
   success: '#1c6b3f',
   inputBorder: '#827c8c',
-  // Plum from the shadows in the lilac paper
-  footer: '#2b1d3a',
 };
 
 export const fonts = {
