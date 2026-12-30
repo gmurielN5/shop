@@ -5,7 +5,6 @@ import { useSelector, useDispatch } from 'react-redux';
 import CartIcon from '../../components/cart-icon/cart-icon.component';
 import CartDropdown from '../../components/cart-dropdown/cart-dropdown.component';
 
-import Footer from '../../components/footer/footer.component';
 import Spinner from '../../components/spinner/spinner.component';
 
 import { selectCurrentUser } from '../../store/user/user.selector';
@@ -70,7 +69,6 @@ const Navigation = () => {
           <Outlet />
         </Suspense>
       </main>
-      <Footer />
     </PageContainer>
   );
 };
