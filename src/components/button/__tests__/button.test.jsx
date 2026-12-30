@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import Button, { BUTTON_TYPE_CLASSES } from '../button.component';
+import Button from '../button.component';
+import { BUTTON_TYPE_CLASSES } from '../button.types';
 
 describe('button tests', () => {
   test('should render base button when nothing is passed', () => {

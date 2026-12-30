@@ -1,29 +1,34 @@
-import { useNavigate } from 'react-router-dom';
-
 import {
-  BackgroundImage,
+  Photo,
   Body,
   DirectoryItemContainer,
 } from './directory-item.styles';
 
-import { DirectoryCategory } from '../directory/directory.component';
+import { Collection } from '../../data/collections';
+import { optimizeImage } from '../../utils/format.utils';
 
 type DirectoryItemProps = {
-  category: DirectoryCategory;
+  collection: Collection;
+  isActive: boolean;
 };
 
-const DirectoryItem = ({ category }: DirectoryItemProps) => {
-  const { imageUrl, title, route } = category;
-  const navigate = useNavigate();
-
-  const onNavigateHandler = () => navigate(route);
+const DirectoryItem = ({
+  collection,
+  isActive,
+}: DirectoryItemProps) => {
+  const { imageUrl, title, route, color } = collection;
 
   return (
-    <DirectoryItemContainer onClick={onNavigateHandler}>
-      <BackgroundImage $imageUrl={imageUrl} />
+    <DirectoryItemContainer
+      to={route}
+      $color={color}
+      aria-hidden={!isActive}
+      tabIndex={isActive ? 0 : -1}
+    >
+      <Photo src={optimizeImage(imageUrl, 1400)} alt="" />
       <Body>
         <h2>{title}</h2>
-        <p>Shop Now</p>
+        <span>Shop the collection</span>
       </Body>
     </DirectoryItemContainer>
   );

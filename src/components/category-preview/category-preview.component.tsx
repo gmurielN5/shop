@@ -1,9 +1,11 @@
 import ProductCard from '../product-card/product-card.component';
+import { ProductGrid } from '../product-card/product-card.styles';
 
 import {
   CategoryPreviewContainer,
+  Heading,
   Title,
-  Preview,
+  ViewAll,
 } from './category-preview.styles';
 
 import { CategoryItem } from '../../store/categories/category.types';
@@ -19,16 +21,21 @@ const CategoryPreview = ({
 }: CategoryPreviewProps) => {
   return (
     <CategoryPreviewContainer>
-      <h2>
-        <Title to={title}>{title.toUpperCase()}</Title>
-      </h2>
-      <Preview>
-        {products
-          .filter((_, idx) => idx < 4)
-          .map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-      </Preview>
+      <Heading>
+        <h2>
+          <Title to={`/shop/${title}`}>{title}</Title>
+        </h2>
+        <ViewAll to={`/shop/${title}`}>View the collection</ViewAll>
+      </Heading>
+      <ProductGrid>
+        {products.slice(0, 4).map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            category={title}
+          />
+        ))}
+      </ProductGrid>
     </CategoryPreviewContainer>
   );
 };

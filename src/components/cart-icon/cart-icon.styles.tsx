@@ -1,8 +1,11 @@
 import styled from 'styled-components';
 
-export const CartIconContainer = styled.div`
-  width: 45px;
-  height: 45px;
+export const CartIconContainer = styled.button`
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
   position: relative;
   display: flex;
   align-items: center;
@@ -10,14 +13,15 @@ export const CartIconContainer = styled.div`
   cursor: pointer;
 
   svg {
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
   }
 `;
 
 export const ItemCount = styled.span`
   position: absolute;
-  font-size: 10px;
-  font-weight: bold;
-  bottom: 12px;
+  bottom: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
 `;

@@ -1,63 +1,88 @@
 import styled from 'styled-components';
+import { Link } from 'react-router';
 
-export const ProductCartContainer = styled.div`
-  width: 100%;
-  height: 350px;
+import { colors, media } from '../../theme';
+
+// Fixed columns, so a lone card is never wider than one column
+export const ProductGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 20px;
+
+  ${media.medium} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  ${media.small} {
+    grid-template-columns: minmax(0, 1fr);
+  }
+`;
+
+export const ProductCartContainer = styled.article`
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  position: relative;
+  min-width: 0;
 
+  /* Keep the Add to cart button above the card's link */
+  > button {
+    position: relative;
+    z-index: 1;
+  }
+`;
+
+export const ImageTile = styled.div<{ $tint: string }>`
+  height: clamp(300px, 32vw, 420px);
+  padding: 24px;
+  overflow: hidden;
+  background-color: ${({ $tint }) => $tint};
+
+  /* Product shots are on white, so multiply sits them on the tint */
   img {
-    width: auto;
-    height: 90%;
-    object-fit: cover;
-    margin-bottom: 5px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 500ms ease;
   }
 
-  button {
-    width: 250px;
-    opacity: 0.7;
-    position: absolute;
-    top: 255px;
-    display: none;
-  }
-
-  &:hover {
-    img {
-      opacity: 0.8;
-    }
-
-    button {
-      opacity: 0.85;
-      display: flex;
-    }
-  }
-
-  @media screen and (max-width: 800px) {
-    button {
-      display: block;
-      opacity: 0.9;
-      min-width: unset;
-      padding: 0 10px;
-    }
-
-    &:hover {
-      .image {
-        opacity: unset;
-      }
-      button {
-        opacity: unset;
-      }
-    }
+  ${ProductCartContainer}:hover & img {
+    transform: scale(1.05);
   }
 `;
 
 export const Footer = styled.div`
-  width: 100%;
-  padding: 10px;
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
-  text-transform: capitalize;
+  gap: 16px;
+  padding: 14px 0;
+
+  h3 {
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+`;
+
+/* Covers the whole card so the image and name open the product page */
+export const ProductLink = styled(Link)`
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid ${colors.ink};
+    outline-offset: 4px;
+  }
+
+  ${ProductCartContainer}:hover & {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 `;

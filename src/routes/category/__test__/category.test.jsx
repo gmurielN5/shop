@@ -3,8 +3,8 @@ import { screen } from '@testing-library/react';
 import Category from '../category.component';
 import { renderWithProviders } from '../../../utils/test-utils';
 
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
+vi.mock('react-router', async () => ({
+  ...(await vi.importActual('react-router')),
   useParams: () => ({
     category: 'mens',
   }),

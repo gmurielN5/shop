@@ -1,5 +1,5 @@
 import { useEffect, lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router';
 import { useDispatch } from 'react-redux';
 
 import { checkUserSession } from './store/user/user.action';

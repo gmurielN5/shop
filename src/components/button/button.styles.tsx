@@ -1,60 +1,56 @@
-import styled from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
-export const BaseButton = styled.button`
-  min-width: 165px;
-  width: auto;
-  height: auto;
-  letter-spacing: 0.5px;
-  line-height: 24px;
-  padding: 8px 24px;
-  font-size: 15px;
-  background-color: black;
-  color: white;
-  text-transform: uppercase;
-  font-family: 'Open Sans Condensed';
-  font-weight: bolder;
-  border: none;
+import { colors } from '../../theme';
+
+const spin = keyframes`
+  to {
+    transform: rotate(360deg);
+  }
+`;
+
+const buttonStyles = css`
+  min-height: 48px;
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  background-color: ${colors.ink};
+  color: ${colors.paper};
+  border: 1px solid ${colors.ink};
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: background-color 180ms ease, border-color 180ms ease,
+    color 180ms ease;
 
-  &:hover {
-    background-color: white;
-    color: black;
-    border: 1px solid black;
+  &:hover:not(:disabled) {
+    background-color: ${colors.accent};
+    border-color: ${colors.accent};
+    color: ${colors.paper};
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
   }
 `;
 
-export const InvertedButton = styled(BaseButton)`
-  background-color: white;
-  color: black;
-  border: 1px solid black;
+export const BaseButton = styled.button`
+  ${buttonStyles}
+`;
 
-  &:hover {
-    background-color: black;
-    color: white;
-    border: none;
-  }
+export const InvertedButton = styled.button`
+  ${buttonStyles}
+  background-color: transparent;
+  color: ${colors.ink};
 `;
 
 export const LoadingSpinner = styled.div`
-  display: inline-block;
-  width: 30px;
-  height: 30px;
-  border: 3px solid rgba(195, 195, 195, 0.6);
+  width: 24px;
+  height: 24px;
+  border: 3px solid ${colors.line};
   border-radius: 50%;
-  border-top-color: #636767;
-  animation: spin 1s ease-in-out infinite;
-  -webkit-animation: spin 1s ease-in-out infinite;
-  @keyframes spin {
-    to {
-      -webkit-transform: rotate(360deg);
-    }
-  }
-  @-webkit-keyframes spin {
-    to {
-      -webkit-transform: rotate(360deg);
-    }
-  }
+  border-top-color: ${colors.accent};
+  animation: ${spin} 1s linear infinite;
 `;

@@ -1,30 +1,79 @@
-import styled from 'styled-components';
-import { Link } from 'react-router-dom';
+import styled, { css } from 'styled-components';
+import { Link } from 'react-router';
 
-export const NavigationContainer = styled.div`
-  width: 100%;
+import { colors, gutter, media } from '../../theme';
+
+export const PageContainer = styled.div`
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+`;
+
+export const NavigationContainer = styled.header`
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
+  min-height: 72px;
+  padding: 0 ${gutter};
+  background-color: ${colors.paper};
+
+  ${media.small} {
+    min-height: 60px;
+  }
 `;
 
 export const LogoContainer = styled(Link)`
-  height: 100%;
+  flex-shrink: 1;
+  min-width: 100px;
+
+  img {
+    width: 188px;
+    height: auto;
+  }
+
+  ${media.small} {
+    img {
+      width: 140px;
+    }
+  }
 `;
 
-export const NavLinks = styled.div`
-  width: 50%;
-  height: 100%;
+export const NavLinks = styled.nav`
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  @media screen and (max-width: 800px) {
-    width: 80%;
+  gap: 12px;
+
+  ${media.small} {
+    gap: 0;
+  }
+`;
+
+const navItemStyles = css`
+  padding: 10px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    color: ${colors.accent};
+  }
+
+  ${media.small} {
+    padding: 10px 8px;
+    font-size: 14px;
   }
 `;
 
 export const NavLink = styled(Link)`
-  padding: 10px 15px;
-  cursor: pointer;
+  ${navItemStyles}
+`;
+
+export const NavButton = styled.button`
+  border: none;
+  background: none;
+  ${navItemStyles}
 `;

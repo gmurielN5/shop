@@ -1,11 +1,16 @@
 import styled from 'styled-components';
 
-export const SignUpContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 380px;
+import { colors } from '../../theme';
+import { SignInContainer } from '../sign-in-form/sign-in-form.styles';
 
-  h2 {
-    margin: 10px 0;
+export const SignUpContainer = styled(SignInContainer)`
+  button {
+    width: 100%;
   }
+`;
+
+export const ErrorMessage = styled.p`
+  margin-bottom: 16px;
+  color: ${colors.error};
+  font-weight: 600;
 `;

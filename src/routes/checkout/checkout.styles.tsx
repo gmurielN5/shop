@@ -1,38 +1,51 @@
 import styled from 'styled-components';
 
+import { colors, gutter, media } from '../../theme';
+import { ViewAll } from '../../components/category-preview/category-preview.styles';
+
 export const CheckoutContainer = styled.div`
-  max-width: 900px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 30px auto;
-`;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 64px) ${gutter};
 
-export const CheckoutHeader = styled.div`
-  width: 100%;
-  padding: 10px 0;
-  display: flex;
-  gap: 10px;
-  border-bottom: 1px solid darkgrey;
-`;
-
-export const HeaderBlock = styled.div`
-  text-transform: capitalize;
-  text-align: left;
-  width: 23%;
-  &:last-child {
-    width: 8%;
+  h1 {
+    margin-bottom: 24px;
   }
 `;
 
-export const SmallBlock = styled.div`
-  text-transform: capitalize;
-  text-align: left;
-  width: 18%;
+export const CheckoutLayout = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 56px;
+  align-items: start;
+
+  ${media.medium} {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
 `;
 
-export const Total = styled.span`
-  margin-top: 10px;
-  margin-left: auto;
+export const Summary = styled.aside`
+  padding: 28px;
+  background-color: ${colors.neutral};
+
+  ${media.small} {
+    padding: 20px;
+  }
+`;
+
+export const Total = styled.div`
+  display: flex;
+  justify-content: space-between;
   font-size: 24px;
+  font-weight: 600;
+`;
+
+export const EmptyCart = styled.div`
+  font-size: 18px;
+`;
+
+export const ShopLink = styled(ViewAll)`
+  display: inline-block;
+  margin-top: 8px;
 `;

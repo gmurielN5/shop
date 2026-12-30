@@ -37,7 +37,7 @@ const firebaseConfig = {
   appId: '1:789944121382:web:83fea7623c2feca6918ee7',
 };
 
-const firebaseApp = initializeApp(firebaseConfig);
+initializeApp(firebaseConfig);
 
 const googleProvider = new GoogleAuthProvider();
 
