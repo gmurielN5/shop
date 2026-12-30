@@ -74,3 +74,38 @@ export const InCart = styled.p`
     }
   }
 `;
+
+export const Description = styled.p`
+  max-width: 46ch;
+  color: ${colors.muted};
+  line-height: 1.6;
+`;
+
+export const DetailsList = styled.dl`
+  width: 100%;
+  max-width: 520px;
+  margin-top: 16px;
+  border-top: 1px solid ${colors.line};
+
+  > div {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid ${colors.line};
+  }
+
+  dt {
+    color: ${colors.muted};
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  ${media.small} {
+    > div {
+      grid-template-columns: 96px minmax(0, 1fr);
+    }
+  }
+`;

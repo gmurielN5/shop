@@ -4,11 +4,21 @@ export enum CATEGORIES_ACTION_TYPES {
   FETCH_CATEGORIES_FAILED = 'category/FETCH_CATEGORIES_FAILED',
 }
 
+export type ProductDetails = {
+  material?: string;
+  stones?: string;
+  size?: string;
+  made?: string;
+  care?: string;
+};
+
 export type CategoryItem = {
   id: number;
   imageUrl: string;
   name: string;
   price: number;
+  description?: string;
+  details?: ProductDetails;
 };
 
 export type Category = {
