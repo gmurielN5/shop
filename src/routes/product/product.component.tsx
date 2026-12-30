@@ -7,67 +7,21 @@ import {
   selectCategoriesMap,
   selectCategoriesIsLoading,
 } from '../../store/categories/category.selector';
-import { getTint } from '../../data/collections';
-import { useAddToCart } from '../../hooks/use-add-to-cart';
-import {
-  capitalize,
-  formatPrice,
-  optimizeImage,
-} from '../../utils/format.utils';
+import { capitalize } from '../../utils/format.utils';
 import { getCategoryPath } from '../../utils/routes.utils';
-import { CategoryItem } from '../../store/categories/category.types';
-
-import Button from '../../components/button/button.component';
+import ProductDetails from '../../components/product-details/product-details.component';
 import ProductCard from '../../components/product-card/product-card.component';
 import { ProductGrid } from '../../components/product-card/product-card.styles';
 import Spinner from '../../components/spinner/spinner.component';
 
 import {
   Breadcrumbs,
-  Details,
-  ImagePanel,
-  InCart,
-  Layout,
   Missing,
   MoreFrom,
-  Price,
   ProductContainer,
 } from './product.styles';
 
 const DEFAULT_TITLE = document.title;
-
-type ProductDetailsProps = {
-  product: CategoryItem;
-  category: string;
-};
-
-const ProductDetails = ({ product, category }: ProductDetailsProps) => {
-  const { name, price, imageUrl } = product;
-  const { addToCart, isAdded, quantityInCart } = useAddToCart(product);
-
-  return (
-    <Layout>
-      <ImagePanel $tint={getTint(category)}>
-        {imageUrl && <img src={optimizeImage(imageUrl, 1000)} alt={name} />}
-      </ImagePanel>
-      <Details>
-        <Link to={getCategoryPath(category)}>
-          {capitalize(category)} collection
-        </Link>
-        <h1>{capitalize(name)}</h1>
-        <Price>{formatPrice(price)}</Price>
-        <Button onClick={addToCart}>
-          <span aria-live="polite">{isAdded ? 'Added' : 'Add to cart'}</span>
-        </Button>
-        {quantityInCart > 0 && (
-          <InCart>
-            {quantityInCart} in your cart. <Link to="/checkout">Checkout</Link>
-          </InCart>
-        )}
-      </Details>
-    </Layout>
-  );
-};
 
 const Product = () => {
   const { category = '', productId } = useParams();
