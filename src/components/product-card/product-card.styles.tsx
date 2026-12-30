@@ -3,13 +3,18 @@ import { Link } from 'react-router';
 
 import { colors, media } from '../../theme';
 
+// Fixed columns, so a lone card is never wider than one column
 export const ProductGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px 20px;
 
+  ${media.medium} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   ${media.small} {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
