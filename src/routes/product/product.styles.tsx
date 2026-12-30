@@ -123,7 +123,7 @@ export const MoreFrom = styled.section`
 
   h2 {
     margin-bottom: 24px;
-    font-size: clamp(36px, 4vw, 52px);
+    font-size: clamp(28px, 2.6vw, 36px);
   }
 `;
 
