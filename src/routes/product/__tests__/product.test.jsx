@@ -57,6 +57,37 @@ describe('Product page tests', () => {
     expect(screen.getByText(/1 in your cart/)).toBeInTheDocument();
   });
 
+  test('It should show the description and only the details it has', () => {
+    const withDetails = [
+      {
+        title: 'Crusade',
+        items: [
+          {
+            ...categories[0].items[1],
+            description: 'A cross built from tiny cast soldiers.',
+            details: { material: 'Silver', stones: '', care: 'Keep dry' },
+          },
+        ],
+      },
+    ];
+    renderProduct({ categories: withDetails });
+
+    expect(
+      screen.getByText('A cross built from tiny cast soldiers.')
+    ).toBeInTheDocument();
+    expect(screen.getByText('Material')).toBeInTheDocument();
+    expect(screen.getByText('Silver')).toBeInTheDocument();
+    expect(screen.getByText('Care')).toBeInTheDocument();
+    expect(screen.queryByText('Stones')).not.toBeInTheDocument();
+    expect(screen.queryByText('Size')).not.toBeInTheDocument();
+  });
+
+  test('It should leave out the details list when there are none', () => {
+    renderProduct({ categories });
+
+    expect(screen.queryByText('Material')).not.toBeInTheDocument();
+  });
+
   test('It should show a spinner until the catalogue has loaded', () => {
     renderProduct({ categories: [] });
 
