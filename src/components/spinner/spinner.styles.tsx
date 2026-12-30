@@ -2,8 +2,8 @@ import styled from 'styled-components';
 
 import { LoadingSpinner } from '../button/button.styles';
 
-export const SpinnerOverlay = styled.div`
-  height: 60vh;
+export const SpinnerOverlay = styled.div<{ $height: string }>`
+  height: ${({ $height }) => $height};
   width: 100%;
   display: flex;
   justify-content: center;

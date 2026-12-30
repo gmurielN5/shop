@@ -1,7 +1,12 @@
 import { SpinnerOverlay, SpinnerContainer } from './spinner.styles';
 
-const Spinner = () => (
-  <SpinnerOverlay data-testid="spinner">
+type SpinnerProps = {
+  // Height of the area the spinner centres in; defaults to most of the page
+  height?: string;
+};
+
+const Spinner = ({ height = '60vh' }: SpinnerProps) => (
+  <SpinnerOverlay data-testid="spinner" $height={height}>
     <SpinnerContainer />
   </SpinnerOverlay>
 );
