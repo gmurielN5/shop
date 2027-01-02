@@ -1,8 +1,6 @@
 # Gisele Ganne
 
-An online shop for a jewellery brand: browse the collections, add pieces to a cart, sign in with email or Google and pay by card.
-
-**React 18 · TypeScript · Redux-Saga · Firebase · Stripe · Netlify Functions · styled-components · Vite · Vitest**
+An online shop for a jewellery brand, built with React, TypeScript, Redux and Firebase. Browse three collections, open each piece, fill a cart that is kept between visits, sign in with email or Google and pay by card with Stripe.
 
 ![Home page with the Crusade collection](docs/screenshots/home.jpg)
 
@@ -10,21 +8,68 @@ An online shop for a jewellery brand: browse the collections, add pieces to a ca
 | --- | --- | --- |
 | ![A collection page](docs/screenshots/collection.jpg) | ![A product page](docs/screenshots/product.jpg) | ![Product page on a phone](docs/screenshots/phone-product.jpg) |
 
-## Worth a look in the code
+## Features
 
-- **Prices the browser can't change.** Checkout sends only product ids and quantities. The payment function prices the order from the catalogue in Firestore and refuses unknown products and bad quantities. See [create-payment-intent.js](netlify/functions/create-payment-intent/create-payment-intent.js) and [its tests](netlify/functions/create-payment-intent/__tests__/order-total.test.js).
-- **Side effects kept out of the components.** Loading the catalogue and the sign-in flows run as Redux sagas, so components only dispatch actions and read state. See [user.saga.ts](src/store/user/user.saga.ts).
-- **Product cards that work with a keyboard and a screen reader.** The whole card is clickable through one link on the name, with the Add to cart button kept above it. See [product-card.styles.tsx](src/components/product-card/product-card.styles.tsx).
-- **Brought up to date.** Moved from Create React App to Vite, upgraded to React Router 7 and Firebase 13, and brought the security audit from 98 issues down to 4.
+- **Collections:** a home page leading into each collection, and a page per collection
+- **Product pages:** a large photo, the description and price, and more pieces from the same collection
+- **Cart:** a dropdown from the header and a checkout page to change quantities, kept when the page is reloaded
+- **Accounts:** sign up and sign in with email and password, or with Google
+- **Payments:** card payments with Stripe. The server prices the order from the catalogue, so a price changed in the browser is never charged
+- **Accessible product cards:** the whole card is clickable through one link, with the Add to cart button kept above it for keyboard and screen reader users
+- **Responsive layout** for desktop and mobile, and a service worker so the app opens offline
 
-## Run it locally
+## Tech stack
 
-You need Node.js 20.19 or later.
+| | |
+| --- | --- |
+| **Client** | React 18, TypeScript, React Router 7, styled-components, Vite |
+| **State** | Redux, with Redux-Saga for side effects, Reselect and Redux Persist |
+| **Backend** | Firebase Authentication and Firestore, a Netlify Function for payments |
+| **Payments** | Stripe |
+| **Tests** | Vitest and React Testing Library |
+| **Checks** | ESLint and the TypeScript compiler |
+
+## Getting started
+
+You need Node.js 20.19 or later. The products come from Firestore, so there is no database to set up.
 
 ```sh
 npm install
-npm run dev     # http://localhost:5173
-npm test        # Vitest and React Testing Library
+npm run dev
 ```
 
-Payments need Stripe test keys in a `.env` file (`VITE_STRIPE_PUBLISHABLE_KEY` and `STRIPE_SECRET_KEY`), and `npx netlify-cli dev` in place of `npm run dev` to serve the payment function. Pay with the card number `4242 4242 4242 4242`, any future date and any CVC.
+The app opens on http://localhost:5173.
+
+**Payments** need Stripe test keys. Create a `.env` file in the project root:
+
+```
+VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...
+STRIPE_SECRET_KEY=sk_test_...
+```
+
+Then run `npx netlify-cli dev` in place of `npm run dev`, so the payment function is served too. Pay with the card number `4242 4242 4242 4242`, any future date and any CVC.
+
+## Tests
+
+```sh
+npm test -- --run
+npm run lint
+```
+
+The tests cover the pages, cart, navigation, reducers and selectors. The payment function's tests check that it charges the catalogue's prices whatever the browser sends, and refuses unknown products and invalid quantities.
+
+## Project structure
+
+```
+src
+├── routes/         One folder per page: home, shop, collection, product, checkout, sign in
+├── components/     Product cards, cart, forms, payment form and other building blocks
+├── store/          Redux state for the cart, catalogue and user, with sagas and selectors
+├── hooks/          Shared React hooks
+├── data/           The collections
+├── utils/          Firebase, Stripe and formatting helpers
+└── theme.ts        Colours, fonts, spacing and breakpoints
+
+netlify/functions
+└── create-payment-intent/   Prices the order and creates the Stripe payment
+```
