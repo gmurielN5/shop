@@ -7,7 +7,10 @@ import {
 import { StripeCardElement } from '@stripe/stripe-js';
 import { useSelector } from 'react-redux';
 
-import { selectCartTotal } from '../../store/cart/cart.selector';
+import {
+  selectCartItems,
+  selectCartTotal,
+} from '../../store/cart/cart.selector';
 import { selectCurrentUser } from '../../store/user/user.selector';
 
 import { formatPrice } from '../../utils/format.utils';
@@ -37,6 +40,7 @@ const PaymentForm = () => {
   const stripe = useStripe();
   const elements = useElements();
   const amount = useSelector(selectCartTotal);
+  const cartItems = useSelector(selectCartItems);
   const currentUser = useSelector(selectCurrentUser);
   const [isProcessingPayment, setIsProcessingPayment] =
     useState(false);
@@ -64,18 +68,19 @@ const PaymentForm = () => {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ amount: Math.round(amount * 100) }),
+          // Only ids and quantities: the function looks up the prices
+          body: JSON.stringify({
+            items: cartItems.map(({ id, quantity }) => ({ id, quantity })),
+          }),
         }
       );
 
       if (!response.ok) throw new Error('Payment intent failed');
 
-      const {
-        paymentIntent: { client_secret },
-      } = await response.json();
+      const { clientSecret } = await response.json();
 
       const { error, paymentIntent } =
-        await stripe.confirmCardPayment(client_secret, {
+        await stripe.confirmCardPayment(clientSecret, {
           payment_method: {
             card: cardDetails,
             billing_details: {
